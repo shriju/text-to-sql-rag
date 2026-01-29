@@ -2,6 +2,14 @@
 Multi-Source RAG + Text-to-SQL API
 FastAPI application with document RAG and natural language to SQL capabilities.
 """
+from dotenv import load_dotenv
+import os
+
+os.environ["OPIK_WORKSPACE"] = "shriju-regmi"
+os.environ["OPIK_AUTO_ACCEPT_WORKSPACE"] = "true"
+
+
+load_dotenv()
 
 from typing import Optional
 from fastapi import FastAPI, status, UploadFile, File, HTTPException

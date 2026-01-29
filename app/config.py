@@ -31,6 +31,7 @@ class Settings(BaseSettings):
     # OPIK Monitoring
     OPIK_API_KEY: Optional[str] = None  # Optional for monitoring
     OPIK_PROJECT_NAME: str = "Multi-Source-RAG"  # Add this line with your custom project name
+    OPIK_WORKSPACE: str = "shriju-regmi"  # Add the workspace name here
 
     # Vanna 2.0 Configuration (Text-to-SQL)
     VANNA_MODEL: str = "gpt-4o"  # OpenAI model for SQL generation
@@ -53,8 +54,6 @@ class Settings(BaseSettings):
 
     # Storage Backend Configuration
     STORAGE_BACKEND: str = "s3"  # Options: "local", "s3"
-    # UPLOAD_DIR: str = "data/uploads"
-    # CACHE_DIR: str = "data/cached_chunks"
 
     # Storage paths (auto-detects Lambda environment)
     @property
