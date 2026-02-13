@@ -1,0 +1,11 @@
+{
+  "document_id": "9d3e3b089a448b65a473f7259d53033fb99d3efc953c30a4b50ae85a10546d16",
+  "original_filename": "Camping Itinerary and Packing List.pdf",
+  "upload_timestamp": "2026-01-29T05:36:35.631542Z",
+  "file_size_bytes": 2002353,
+  "chunk_count": 2,
+  "embedding_model": "text-embedding-3-small",
+  "chunk_size": 512,
+  "chunk_overlap": 50,
+  "file_extension": "pdf"
+}

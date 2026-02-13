@@ -1,0 +1,31 @@
+[
+  {
+    "text": "If thereare any dietaryrestrictionsorfood preferences,please letusknow sowe\nPlease feel free to contact Justin Rosenhan at (914) 309-9265 or at\n\n- Drop off at9a.m. Left sideof school by the gymnasium\n- Lunch on the road\n- Campsite-setup camp,activities atcampsite\n- Dinner\n- Campsite-S'mores\n\n- Breakfast,atcampsites\n- Arrive at HersheyParkbetween 9/10 a.m.\n- Lunch and dinnerin Hershey Park\n- Leave Hershey Park after dinner or 10 p.m.\n- S'mores atthe campsite\n\n- Breakfastatthe campground\n- Packup afterBreakfast\n- Hershey World\n- Lunch on the Road\n- Pick Up at school around 3 p.m.(most likely in frontof the Main Office Building)\n**Wewill send a notificationwith a GPs approximated time of arrival at the high school",
+    "chunk_index": 0,
+    "token_count": 202,
+    "start_char": 0,
+    "end_char": 720,
+    "headings": [],
+    "page_numbers": [],
+    "doc_items": [
+      "self_ref='#/texts/0' parent=RefItem(cref='#/body') children=[] content_layer=<ContentLayer.BODY: 'bo",
+      "self_ref='#/texts/1' parent=RefItem(cref='#/body') children=[] content_layer=<ContentLayer.BODY: 'bo"
+    ],
+    "captions": []
+  },
+  {
+    "text": "- 3 days 2 nights worth of clothes\n- Shortsshirtsweatpants,hoodies,pajamas\n- 2 bathing suits\n- Sunscreen\n- 2or3towels (shower,swimming)\n- Rain Gearrincoat,umbrellafootear\n- Bug spray\n- Toiletriestoothbrush,toothpaste, shampoo,soap,deodorantet.\uff09\n- Shower shoes\n- Flashlight\n- Batteries\n- Sleeping bag\n- Pillow\n- Bags for wet and dirty clothes\n- Pack a bookbag forwhat you want on the bus too\nIf you'd like to bring your own tent you may. If not, one willbe provided.\nIf you need to take any medication in the morning or at night, you must provide the medication in its original bottle along with a written note stating when and how much to be administered. If you would like to take anykind of over the counter medication for headaches,you must provide uswith written permission from your parents along with the medication itself. Please hand all medications and papers to Val in the morning before we get on the bus.\nAs forour meals,onDay 1,wewill have lunch in theroad.We will have dinner at the campground the first night. We will order dinner from Pizza Hut. On day 2,we will have breakfast at the campsite,lunch and dinner in thepark.On day3,we will have breakfast at the campsite,and lunch on the road.For breakfast,we purchase manybreakfast items at the supermarketeach morningfrom milk,juice,cereal,muffins,fruitsand much more.Please provide your child with $35 cash money to cover the 2 breakfasts,and 1 dinner at the campsite. Please put it in an envelope with campers name written on it. (We hold these monies and purchase meals for the group) Any food/meal bought on the road or in the park, the campers are responsible for. Hershey is Cashless.,\nHand that envelope to Kristen in morning.\nEach Breakfast(2) $7.50.Dinner $20\nPlease provide you children with extra spending means. The campsite has a stationary store for snacks and drinks.Also,they have an arcade.",
+    "chunk_index": 1,
+    "token_count": 467,
+    "start_char": 720,
+    "end_char": 2593,
+    "headings": [],
+    "page_numbers": [],
+    "doc_items": [
+      "self_ref='#/texts/22' parent=RefItem(cref='#/groups/3') children=[] content_layer=<ContentLayer.BODY",
+      "self_ref='#/texts/23' parent=RefItem(cref='#/groups/3') children=[] content_layer=<ContentLayer.BODY",
+      "self_ref='#/texts/24' parent=RefItem(cref='#/groups/3') children=[] content_layer=<ContentLayer.BODY"
+    ],
+    "captions": []
+  }
+]
