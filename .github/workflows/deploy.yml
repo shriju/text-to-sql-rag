@@ -268,12 +268,16 @@ jobs:
           echo "=========================================="
           echo "🧪 Testing Lambda Deployment"
           echo "=========================================="
-          echo "API Gateway URL: $API_URL"
-          echo "Testing: /health and /info endpoints"
+          echo "API Gateway Base URL: $API_URL"
+          echo "Endpoints: /health and /info"
           echo ""
 
+          # Prepare endpoint URLs
+          HEALTH_URL="$API_URL/health"
+          INFO_URL="$API_URL/info"
+
+          # Wait for Lambda cold start
           echo "⏳ Waiting 30 seconds for Lambda cold start..."
-          echo "   (Lambda needs time to initialize services on first invocation)"
           for i in {30..1}; do
             echo -n "   $i seconds remaining..."
             sleep 1
@@ -282,12 +286,11 @@ jobs:
           echo "   ✅ Wait complete!"
           echo ""
 
-          # Test health endpoint with retries (Lambda cold start can take time)
+          # Test health endpoint with retry logic
           echo "🏥 Testing health endpoint with retry logic..."
-          echo "   Endpoint: $API_URL/health"
-          RETRY=0
           MAX_RETRIES=5
-          until curl -f -s "$API_URL/health" > /dev/null || [ $RETRY -eq $MAX_RETRIES ]; do
+          RETRY=0
+          until curl -f -s "$HEALTH_URL" > /dev/null || [ $RETRY -eq $MAX_RETRIES ]; do
             RETRY=$((RETRY+1))
             echo "   ⚠️  Attempt $RETRY/$MAX_RETRIES failed, waiting 10 seconds before retry..."
             sleep 10
@@ -301,17 +304,9 @@ jobs:
             echo "Health endpoint still returning errors after $MAX_RETRIES attempts"
             echo ""
             echo "🔍 Debugging Information:"
-            echo "---"
-            echo "Full URL: $API_URL/health"
-            echo ""
-            echo "📡 Verbose curl output:"
-            curl -v "$API_URL/health" || true
-            echo ""
-            echo "💡 Troubleshooting steps:"
-            echo "1. Check CloudWatch logs: aws logs tail /aws/lambda/rag-text-to-sql --follow"
-            echo "2. Verify API Gateway URL includes /prod: $API_URL"
-            echo "3. Check Lambda function status in AWS Console"
-            echo "4. Verify environment variables are set in Lambda"
+            echo "Full URL: $HEALTH_URL"
+            echo "Verbose curl output:"
+            curl -v "$HEALTH_URL" || true
             echo ""
             exit 1
           fi
@@ -320,20 +315,19 @@ jobs:
           echo ""
           echo "📋 Health Check Response:"
           echo "---"
-          curl -s "$API_URL/health" | head -20
+          curl -s "$HEALTH_URL" | head -20
           echo "---"
           echo ""
 
           # Test info endpoint
           echo "ℹ️  Testing info endpoint..."
-          echo "   Endpoint: $API_URL/info"
-          if curl -f -s "$API_URL/info" > /dev/null; then
+          echo "Endpoint: $INFO_URL"
+          if curl -f -s "$INFO_URL" > /dev/null; then
             echo "   ✅ Info endpoint responding!"
             echo ""
             echo "📋 Info Response:"
             echo "---"
-            curl -s "$API_URL/info"
-            echo ""
+            curl -s "$INFO_URL"
             echo "---"
           else
             echo "   ⚠️  Info endpoint failed (non-critical, continuing...)"
@@ -344,12 +338,6 @@ jobs:
           echo "✅ DEPLOYMENT TEST PASSED!"
           echo "=========================================="
           echo "🎉 Your Lambda function is live and responding!"
-          echo ""
-          echo "📊 Deployment Summary:"
-          echo "   • Docker Image: Built for x86-64 (AMD64)"
-          echo "   • Lambda: Updated successfully"
-          echo "   • Health Check: ✅ Passing"
-          echo "   • Info Endpoint: ✅ Passing"
           echo ""
           echo "🔗 Your API is ready at: $API_URL"
           echo "=========================================="
